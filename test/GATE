@@ -1,0 +1,13 @@
+# The scenarios that are closed: each must pass on every push (METHOD.md, "The gate").
+# One scenario (BS-7) or a range (BS-1..BS-18) per line. The owner's session adds a batch's
+# scenarios at its close, with the date and the tag in a comment.
+
+# Batch service, part 1, closed 2026-11-25 on main 03c0fe1 (specs-v4), and batch
+# person-callers (BS-32), closed 2026-11-25 on main e591917 (specs-v5), were reopened
+# 2026-11-26 by specs-v6 in batch connections (the rename and the removal), which closed
+# 2026-11-26 on main 675ecd2 (specs-v6).
+# BS-1 reopened 2026-11-27 by specs-v17 in batch plugin (its first row asks T-15 and T-16), and
+# batch plugin, closed 2026-11-27 on main fa559e4 (specs-v17), brings it back with BS-43.
+BS-1..BS-18
+BS-32
+BS-43

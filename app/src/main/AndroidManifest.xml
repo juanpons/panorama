@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Each permission, with the requirement that needs it. All are granted at installation,
+         but for POST_NOTIFICATIONS, which is asked when serving is first switched on, and CAMERA
+         and RECORD_AUDIO, each asked when the person first touches what needs it (FS-29). -->
+    <!-- Connections reach the service over the network (FS-17). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The notification follows the phone's networks: Android says when one comes, goes or
+         changes its addresses (FS-20). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- The service runs while the app is not on screen, as a foreground service (FS-20). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- "Keep listening" goes on while another app is in front, as a foreground service of type
+         microphone, shown in the notification shade with a "Stop" (FS-39). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- The notification shade says that panorama serves, and where (FS-20). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Serving resumes after the phone restarts (FS-20). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The app asks to be left out of battery optimisation (FS-20). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- The processor and the Wi-Fi stay awake while serving, so that a connection is answered
+         with the screen off (FS-20). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- The person sends a photo by touching the camera's picture (FS-22). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- The person speaks, and the transcript is sent; no sound is kept or sent (FS-23, FS-32). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- The app serves with no camera; only the photo needs one. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Android shows an app the speech recogniser and the text-to-speech engine only when it
+         says it looks for them (FS-23, FS-25). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Android System Intelligence, whose settings download the recogniser's English (FS-23). -->
+        <package android:name="com.google.android.as" />
+    </queries>
+
+    <!-- No backup: what the app holds is the person's, and stays on the phone. A large heap,
+         since a photo is turned the right way up whole, in memory (FS-22). -->
+    <application
+        android:name=".PanoramaApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:largeHeap="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="panorama"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AddConnectionActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="Add connection"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="Settings" />
+
+        <!-- Held upright: the camera's picture does not turn, and the phone's own orientation
+             says how a photo is turned the right way up (FS-22). -->
+        <activity
+            android:name=".ConversationActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".MessagesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".PictureActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <service
+            android:name=".ServingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="An MCP server on the phone, which an agent on the home network calls at any hour" />
+        </service>
+
+        <!-- "Keep listening", away from the conversation's screen too (FS-39). Started only from
+             that screen, in front, so that Android lets it use the microphone. -->
+        <service
+            android:name=".ListeningService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- The notification shade's "Stop" for "Keep listening" (FS-39). -->
+        <receiver
+            android:name=".StopListening"
+            android:exported="false" />
+
+        <!-- Android's share for pictures: one or several, to a conversation (FS-40). See-through,
+             out of the recent apps and of panorama's own task, so that the person is back in the
+             app they shared from. -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="panorama"
+            android:taskAffinity=""
+            android:theme="@style/Share">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

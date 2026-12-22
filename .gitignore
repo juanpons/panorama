@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+venv/
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# Gradle's and Android's build output, and the behave reports a test run writes
+.gradle/
+build/
+local.properties
+/reports/
+
+# A session's own Claude Code settings, local to its clone
+.claude/settings.local.json

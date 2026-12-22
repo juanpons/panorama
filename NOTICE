@@ -1,0 +1,18 @@
+panorama
+Copyright 2026 the drome authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository carries third-party material:
+
+- app/src/main/assets/fonts/texgyrepagella-bold.otf is the font TeX Gyre Pagella Bold, from CTAN,
+  unmodified. Copyright 2006, 2009 for the TeX Gyre extensions by B. Jackowski and J. M. Nowacki
+  (on behalf of TeX users groups), based on URW Palladio L. It is licensed under the GUST Font
+  License, which is the LaTeX Project Public License, version 1.3c or later, with one request
+  added. The license is beside the font, in GUST-FONT-LICENSE.txt. The app's package carries both.
+- gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar are the Gradle Wrapper
+  (https://github.com/gradle/gradle), Copyright 2015 the original authors, licensed under the
+  Apache License, Version 2.0. The scripts keep their original headers.
+
+The app and the server built from this repository also hold libraries that this repository does
+not carry, each under its own license. The build files name them, each at a fixed version.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- panorama's mark: a wide eye, for the notification and the launcher. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,6C6.5,6 2.7,9.6 1,12c1.7,2.4 5.5,6 11,6s9.3,-3.6 11,-6C21.3,9.6 17.5,6 12,6zM12,16a4,4 0,1 1,0 -8a4,4 0,1 1,0 8zM12,10.2a1.8,1.8 0,1 0,0 3.6a1.8,1.8 0,1 0,0 -3.6z" />
+</vector>

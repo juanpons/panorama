@@ -1,0 +1,11 @@
+apiVersion: drome/v0
+kind: Tool
+metadata: { name: panorama }
+spec:
+  calls:
+    messages: { class: reads }
+    post:
+      class: acts
+      riskClass: message-person
+      idempotencyKey: supported
+      compensation: { reason: "A post is shown and read aloud to the person at once; the person can erase it, but it cannot be unsent." }

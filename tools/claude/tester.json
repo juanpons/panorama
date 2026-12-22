@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/Windows/System32/OpenSSH/ssh.exe panorama-ci-tester:*)"
+    ],
+    "deny": [
+      "Edit(core/**)",
+      "Edit(app/**)",
+      "Edit(specs/**)",
+      "Edit(tools/**)",
+      "Edit(.gitea/**)",
+      "Edit(.claude/**)",
+      "Edit(test/GATE)",
+      "Edit(METHOD.md)",
+      "Edit(DESIGN.md)",
+      "Edit(OPEN.md)"
+    ]
+  }
+}
